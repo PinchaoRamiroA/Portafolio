@@ -1,7 +1,7 @@
 import React from 'react';
-import Imagen from '../assets/profile.png';
+import Imagen from '../assets/perfil.webp';
 import { FaDownload } from 'react-icons/fa';
-import CV_download from "../assets/CV - Ramiro Pinchao.pdf";
+import CV_download from "../assets/CV_Ramiro_Pinchao.pdf";
 
 const Home: React.FC = () => (
   <div

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ProjectCard from "../components/ProjectCard";
 import ProjectType from "../utils/ProjectType";
 import projectsJson from "../utils/Projects.json";
@@ -13,7 +13,7 @@ export default function Projects() {
   const isMobile = () => window.innerWidth < 768;
 
   // 🔹 Fake paged fetch from JSON
-  const fetchProjects = async () => {
+  const fetchProjects = useCallback(async () => {
     const newProjects: ProjectType[] = projectsJson.projects.slice(
       (page - 1) * 8,
       page * 8
@@ -21,12 +21,12 @@ export default function Projects() {
     if(isMobile()) return setProjects(newProjects);
     setProjects((prev) => [...prev, ...newProjects]);
     if (newProjects.length < 8) setHasMore(false);
-  };
+  }, [page]);
 
   // 🔹 Load projects on page change
   useEffect(() => {
     fetchProjects();
-  }, [page]);
+  }, [fetchProjects]);
 
   useEffect(() => {
     if (isMobile()) return; // ⛔ No auto-scroll en móvil
