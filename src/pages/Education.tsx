@@ -26,7 +26,7 @@ const Education: React.FC = () => (
         <FaGlobeAmericas />
         Languages
       </h3>
-      <p className="text-base text-gray-300 mt-1">English – B1</p>
+      <p className="text-base text-gray-300 mt-1">English – B2</p>
       <p className="text-base text-gray-300">Spanish – Native Speaker</p>
     </div>
 

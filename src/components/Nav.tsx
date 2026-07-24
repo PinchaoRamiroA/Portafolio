@@ -49,7 +49,7 @@ const NavBar = () => {
             RP
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-4">
             {navItems.map((item) => {
               const isActive = location.pathname === item.path;
               return (

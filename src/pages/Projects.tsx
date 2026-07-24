@@ -1,100 +1,105 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import ProjectCard from "../components/ProjectCard";
 import ProjectType from "../utils/ProjectType";
 import projectsJson from "../utils/Projects.json";
 
+const projects: ProjectType[] = projectsJson.projects;
+const CARD_WIDTH = 304;
+const TOTAL_W = projects.length * CARD_WIDTH;
+const SCROLL_SPEED = 1;
+
 export default function Projects() {
-  const [projects, setProjects] = useState<ProjectType[]>([]);
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef(0);
   const [hovering, setHovering] = useState(false);
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [visibleIdx, setVisibleIdx] = useState(0);
 
-  const isMobile = () => window.innerWidth < 768;
-
-  // 🔹 Fake paged fetch from JSON
-  const fetchProjects = useCallback(async () => {
-    const newProjects: ProjectType[] = projectsJson.projects.slice(
-      (page - 1) * 8,
-      page * 8
-    );
-    if(isMobile()) return setProjects(newProjects);
-    setProjects((prev) => [...prev, ...newProjects]);
-    if (newProjects.length < 8) setHasMore(false);
-  }, [page]);
-
-  // 🔹 Load projects on page change
-  useEffect(() => {
-    fetchProjects();
-  }, [fetchProjects]);
+  const duplicated = [...projects, ...projects];
 
   useEffect(() => {
-    if (isMobile()) return; // ⛔ No auto-scroll en móvil
+    const el = scrollRef.current;
+    if (!el) return;
 
-    const container = containerRef.current;
-    if (!container) return;
-
-    if (container.scrollLeft >= container.scrollWidth / 2) {
-      container.scrollLeft = container.scrollWidth / 4;
-    }
-
-    const scrollSpeed = 0.5;
-    let animationFrameId: number;
-
-    const autoScroll = () => {
+    const tick = () => {
       if (!hovering) {
-        container.scrollLeft += scrollSpeed;
-
-        const nearEnd =
-          container.scrollLeft + container.clientWidth >=
-          container.scrollWidth - 100;
-
-        if (nearEnd && hasMore) {
-          setPage((prev) => prev + 1);
+        el.scrollLeft += SCROLL_SPEED;
+        if (el.scrollLeft >= TOTAL_W) {
+          el.scrollLeft = 0;
         }
-
-        if (container.scrollLeft >= container.scrollWidth / 2) {
-          container.scrollLeft = 0;
-        }
+        setVisibleIdx(Math.round(el.scrollLeft / CARD_WIDTH) % projects.length);
       }
-
-      animationFrameId = requestAnimationFrame(autoScroll);
+      rafRef.current = requestAnimationFrame(tick);
     };
 
-    animationFrameId = requestAnimationFrame(autoScroll);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [hovering, hasMore]);
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [hovering]);
 
-  // 🔁 Duplicar proyectos para que se vea "infinito"
-  const duplicatedProjects = [...projects, ...projects];
+  const goNext = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollLeft += CARD_WIDTH;
+    setVisibleIdx(Math.round(el.scrollLeft / CARD_WIDTH) % projects.length);
+  };
+
+  const goPrev = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollLeft -= CARD_WIDTH;
+    if (el.scrollLeft < 0) el.scrollLeft = TOTAL_W;
+    setVisibleIdx(Math.round(el.scrollLeft / CARD_WIDTH) % projects.length);
+  };
 
   return (
-    <div className="p-6 mt-0">
-      <div
-        ref={containerRef}
-        className="
-          flex flex-col md:flex-row
-          overflow-y-auto md:overflow-x-auto
-          px-2 p-5 gap-6
-          scrollbar-hide scroll-smooth
-          shadow-[0_0_15px_5px_rgba(0,0,0,0.15)] rounded-2xl
-          max-h-[calc(100vh-10rem)] md:max-h-none
-        "
-        onMouseEnter={() => setHovering(true)}
-        onMouseLeave={() => setHovering(false)}
-      >
-        {
-          isMobile()
-            ?  projects.map((project) => (
-                <ProjectCard key={project.title} project={project} />
-              ))
+    <section className="px-4 md:px-8 py-8">
+      <h2 className="text-3xl font-bold text-center text-indigo-300 mb-8 font-mono">
+        Proyectos
+      </h2>
 
-            : duplicatedProjects.map((project) => (
-                <ProjectCard key={project.title} project={project} />
-              ))
-        }
+      <div className="relative group">
+        <button
+          onClick={goPrev}
+          aria-label="Anterior"
+          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-4 z-10 w-10 h-10 rounded-full bg-indigo-900/80 text-white flex items-center justify-center hover:bg-indigo-700 shadow-lg transition-all opacity-100 md:opacity-0 md:group-hover:opacity-100"
+        >
+          <FaChevronLeft />
+        </button>
+
+        <div
+          ref={scrollRef}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
+          className="flex overflow-x-auto gap-6 px-2 py-4 scrollbar-hide"
+        >
+          {duplicated.map((project, i) => (
+            <div key={`${project.title}-${i}`} className="shrink-0 w-[280px]">
+              <ProjectCard project={project} />
+            </div>
+          ))}
+        </div>
+
+        <button
+          onClick={goNext}
+          aria-label="Siguiente"
+          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-4 z-10 w-10 h-10 rounded-full bg-indigo-900/80 text-white flex items-center justify-center hover:bg-indigo-700 shadow-lg transition-all opacity-100 md:opacity-0 md:group-hover:opacity-100"
+        >
+          <FaChevronRight />
+        </button>
       </div>
-    </div>
-  );
 
+      <div className="flex justify-center gap-2 mt-6">
+        {projects.map((_, i) => (
+          <button
+            key={i}
+            className={`h-2.5 rounded-full transition-all duration-300 ${
+              i === visibleIdx
+                ? "bg-indigo-400 w-6"
+                : "bg-indigo-800/40 hover:bg-indigo-600/60 w-2.5"
+            }`}
+          />
+        ))}
+      </div>
+    </section>
+  );
 }

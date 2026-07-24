@@ -11,10 +11,9 @@ export default function ProjectCard({ project }: Props) {
 
   return (
     <>
-      {/* CARD */}
       <div
         className="
-          flex flex-col min-w-[280px] max-w-xs
+          flex flex-col min-w-[280px] max-w-xs h-[520px]
           bg-[#0c0c0c] text-white rounded-2xl mx-2 flex-shrink-0
           shadow-[0_0_15px_5px_rgba(0,255,255,0.15)]
           hover:shadow-[0_0_20px_7px_rgba(0,255,255,0.25)]
@@ -23,21 +22,20 @@ export default function ProjectCard({ project }: Props) {
           p-6 font-[Times_New_Roman,_serif]
         "
       >
-        {/* Imagen del proyecto */}
-        <img
-          src={project.image}
-          alt={`Screenshot of ${project.title}`}
-          className="w-full h-auto max-h-64 object-contain rounded-md mb-4 cursor-pointer transition-transform hover:scale-105"
-          onClick={() => setShowImage(true)}
-        />
+        <div className="h-40 rounded-md overflow-hidden mb-4">
+          <img
+            src={project.image}
+            alt={`Screenshot of ${project.title}`}
+            className="w-full h-full object-cover cursor-pointer transition-transform hover:scale-105"
+            onClick={() => setShowImage(true)}
+          />
+        </div>
 
-        {/* Título y descripción */}
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col flex-1 min-h-0">
           <h3 className="text-xl font-semibold text-cyan-400 mb-1">{project.title}</h3>
-          <p className="text-sm text-gray-400 mb-4">{project.summary}</p>
+          <p className="text-sm text-gray-400 mb-4 line-clamp-3">{project.summary}</p>
 
-          {/* Íconos */}
-          <div className="flex gap-5 mt-auto">
+          <div className="flex gap-5 mt-auto pt-2">
             {project.github && (
               <a
                 href={project.github}

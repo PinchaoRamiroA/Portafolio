@@ -51,13 +51,13 @@ const Contact: React.FC = () => {
           <p className="text-lg flex items-center gap-2">
             <FaGithub className="text-lime-300" />
             <strong>Github: </strong>
-            <a className="text-lime-300 hover:underline" href="https://github.com/PinchaoRamiro" target="_blank">PinchaoRamiro</a>
+            <a className="text-lime-300 hover:underline" href="https://github.com/PinchaoRamiroA" target="_blank">PinchaoRamiroA</a>
           </p>
 
           <p className="text-lg flex items-center gap-2">
             <FaLinkedin className="text-lime-300" />
             <strong>LinkedIn: </strong>
-            <a className="text-lime-300 hover:underline" href="https://www.linkedin.com/in/ramiro-antonio-pinchao-chachinoy-5038a931b" target="_blank">
+            <a className="text-lime-300 hover:underline" href="https://www.linkedin.com/in/ramiro-antonio-pinchao-chachinoy" target="_blank">
               ramiro-antonio-pinchao-chachinoy
             </a>
           </p>
