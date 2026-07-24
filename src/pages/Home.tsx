@@ -8,7 +8,7 @@ const Home: React.FC = () => (
     className="relative flex flex-col md:flex-row items-center justify-center
       h-auto md:h-96
       max-w-2xl
-      gap-8 bg-gradient-to-br from-black via-gray-900 to-neutral-950 
+      gap-8 bg-gradient-to-br from-black via-gray-900 to-neutral-900  
       shadow-[0_0_25px_rgb(55_40_95/52%)] rounded-2xl p-8 mt-10 mx-auto 
       transition-transform duration-300 ease-in-out hover:scale-[1.01]
       animate-fade-in font-[Times_New_Roman]"
@@ -17,8 +17,8 @@ const Home: React.FC = () => (
     <img 
       src={Imagen} 
       alt="Profile" 
-      className="w-44 h-44 shadow-lg
-        hover:brightness-110 transition duration-300 ease-in-out"
+      className="w-42 h-54 shadow-cyan-500/25 rounded-lg object-cover
+        hover:brightness-125 transition duration-300 ease-in-out"
     />
 
     {/* Información */}
